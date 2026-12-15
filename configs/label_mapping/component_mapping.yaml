@@ -1,0 +1,56 @@
+# Component Mapping: GitHub label -> Project Component
+# Based on common GitHub issue component labels
+
+Authentication: Authentication
+Auth: Authentication
+Security: Security
+security: Security
+security-security: Security
+Security-security: Security
+API: API
+api: API
+API-Platform: API
+Platform: API
+Platform/Platform: API
+Crash: Crash
+crash: Crash
+Bug: Bug
+bug: Bug
+enhancement: Enhancement
+feature-request: Feature-request
+documentation: Documentation
+docs: Documentation
+performance: Performance
+perf: Performance
+UI: UI
+ui: UI
+User Interface: UI
+UX: UI
+UX/UI: UI
+Infrastructure: Infrastructure
+infra: Infrastructure
+Build: Build
+build: Build
+Testing: Testing
+test: Testing
+triaging: Triage
+triage: Triage
+T-Ops: Triage
+T-compiler: T-compiler
+T-docs: T-docs
+T-design: T-design
+T-Gateway: T-Gateway
+T-Infra: Infrastructure
+T-Platform: Platform
+area: Area
+area/area: Area
+area/Area: Area
+area: Component
+component: Component
+component/Component: Component
+kind: Category
+kind/bug: Bug
+kind/feature: Enhancement
+area/*: Area
+sig/*: Team
+```

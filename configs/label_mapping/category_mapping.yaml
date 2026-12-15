@@ -1,0 +1,42 @@
+# Category Mapping: GitHub label -> Project Category
+# Based on: rust-lang/rust and kubernetes/kubernetes issue labels
+
+bug: Bug
+enhancement: Enhancement
+feature-request: Feature-request
+"type: bug": Bug
+"type: enhancement": Enhancement
+"type: feature-request": Feature-request
+question: Question
+question: Question
+support: Question
+doc: Documentation
+security: Security
+security: Security
+security-warning: Security
+security-advisory: Security
+security-vulnerability: Security
+security-issue: Security
+security-bug: Security
+security-feature: Security
+area: Area
+area/area: Area
+area/Area: Area
+area/area: Area
+area/Area: Area
+area: Component
+component: Component
+component/Component: Component
+kind: Category
+kind/bug: Bug
+kind/enhancement: Enhancement
+kind/feature-request: Feature-request
+status: Component
+status/bug: Bug
+status/enhancement: Enhancement
+status/feature-request: Feature-request
+priority: Component
+priority/P-high: Component
+priority/P-medium: Component
+priority/P-low: Component
+```
