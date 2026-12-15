@@ -1,14 +1,34 @@
 # Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-*.egg
-/.venv
-/venv
-/env
+*.py[c]
+*.pyw
+*$py.class
 
-# Data (large files)
+# Virtual Environment
+.env
+.venv
+env/
+venv/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# Instance or home user specific
+*.local
+
+# PyInstaller
+*.manifest
+*.spec
+
+# IPython compiler
+ipython_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Data files
 /data/raw
 /data/processed
 /data/splits
@@ -22,16 +42,12 @@ __pycache__/
 # Streamlit cache
 /.streamlit
 
-# Environment
+# Environment variables
 .env
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
+# Caching
+.cache
 
-# Distribution
-dist/
-build/
-egg-info/
+# OS
+.DS_Store
+Thumbs.db
