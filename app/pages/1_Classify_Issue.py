@@ -112,7 +112,7 @@ if st.session_state.classification_result:
     with col3:
         comp = result.get("component", {}).get("label", "N/A")
         comp_conf = result.get("component", {}).get("confidence", 0)
-        st.info(f"**Component**: {comp}\n\nConfidence: {comp:.2f}")
+        st.info(f"**Component**: {comp}\n\nConfidence: {comp_conf:.2f}")
     
     # Team card
     st.success(f"**Suggested Team**: {result.get('team', 'N/A')}")

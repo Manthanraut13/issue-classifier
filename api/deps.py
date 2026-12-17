@@ -61,9 +61,13 @@ def load_models(model_dir: str = "models") -> dict:
 
 
 def get_vectorizer(models: dict) -> Any:
-    """Get the shared TF-IDF vectorizer from models dict."""
-    if models and "category" in models:
-        return models["category"].get("vectorizer") or models.get("vectorizer")
+    """Get the shared TF-IDF vectorizer from models dict.
+    
+    Accepts either the full load_models output or the inner models dict.
+    """
+    inner = models.get("models", models)  # Handle both formats
+    if inner and "category" in inner:
+        return inner["category"].get("vectorizer") or inner.get("vectorizer")
     return None
 
 
@@ -88,9 +92,9 @@ def predict_issue(
     if vectorizer:
         X = vectorizer.transform([text])
     else:
-        # Fallback: simple tokenization
+        # Fallback: simple tokenization with params that work for single doc
         from sklearn.feature_extraction.text import TfidfVectorizer
-        vectorizer = TfidfVectorizer(ngram_range=(1, 2), min_df=3, max_df=0.9, sublinear_tf=True)
+        vectorizer = TfidfVectorizer(ngram_range=(1, 2), min_df=1, max_df=1.0, sublinear_tf=True)
         X = vectorizer.fit_transform([text])
     
     predictions = {}

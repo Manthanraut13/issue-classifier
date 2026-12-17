@@ -48,7 +48,8 @@ if df is not None:
         st.metric("Number of Repos", df['repo'].nunique() if 'repo' in df.columns else 1)
     with col3:
         if 'created_at' in df.columns:
-            date_span = (df['created_at'].max() - df['created_at'].min()).days
+            created_at = pd.to_datetime(df['created_at'], errors='coerce')
+            date_span = (created_at.max() - created_at.min()).days
             st.metric("Date Span (days)", date_span)
     
     # Class distributions
