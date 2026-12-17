@@ -1,0 +1,6 @@
+title,body
+"Application crashes after login","When I enter my credentials, the application closes unexpectedly and returns to the desktop."
+"Button not working on submission form","The submit button does not trigger any action when clicked. No error messages appear."
+"Slow performance when loading dashboard","The dashboard takes more than 10 seconds to load when viewing metrics. CPU usage spikes to 100%."
+"Memory leak detected in data processing","Memory usage grows steadily over time and is not released even after closing the application."
+"API endpoint returning 404 not found","The requested API endpoint https://api.example.com/v1/status returns HTTP 404 error."

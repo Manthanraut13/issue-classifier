@@ -1,0 +1,15 @@
+{
+  "version": "v20261216",
+  "date": "2026-12-16",
+  "metrics": {
+    "category": {
+      "macro_f1": 0.3190476190476191
+    },
+    "priority": {
+      "macro_f1": 1.0
+    },
+    "component": {
+      "macro_f1": 1.0
+    }
+  }
+}

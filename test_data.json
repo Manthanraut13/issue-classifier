@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Application crashes after login",
+    "body": "When I enter my credentials, the application closes unexpectedly and returns to the desktop.",
+    "repo": "rust-lang/rust",
+    "top_k_duplicates": 5
+  },
+  {
+    "title": "Button not working on submission form",
+    "body": "The submit button does not trigger any action when clicked. No error messages appear.",
+    "repo": "kubernetes/kubernetes",
+    "top_k_duplicates": 3
+  },
+  {
+    "title": "Slow performance when loading dashboard",
+    "body": "The dashboard takes more than 10 seconds to load when viewing metrics. CPU usage spikes to 100%.",
+    "repo": "kubernetes/kubernetes",
+    "top_k_duplicates": 2
+  },
+  {
+    "title": "Memory leak detected in data processing",
+    "body": "Memory usage grows steadily over time and is not released even after closing the application.",
+    "repo": "rust-lang/rust",
+    "top_k_duplicates": 4
+  },
+  {
+    "title": "API endpoint returning 404 not found",
+    "body": "The requested API endpoint https://api.example.com/v1/status returns HTTP 404 error.",
+    "repo": "kubernetes/kubernetes",
+    "top_k_duplicates": 1
+  }
+]
