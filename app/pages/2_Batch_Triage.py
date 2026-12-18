@@ -4,14 +4,124 @@ import requests
 import csv
 import io
 
+# Warm color palette configuration
+WARM_PRIMARY = "#e65b3f"       # Terracotta warm red
+WARM_SECONDARY = "#f4a261"     # Amber/warm orange
+WARM_BACKGROUND = "#faf8f5"    # Warm off-white/cream
+WARM_CARD = "#ffffff"          # Clean card white
+WARM_TEXT = "#2d3436"          # Dark charcoal
+WARM_MUTED = "#6c757d"         # Medium gray/muted
+WARM_GREEN = "#88b04f"         # Soft green for success
+WARM_BLUE = "#4a90e2"          # Muted blue for references
+
 st.set_page_config(page_title="Batch Triage", page_icon="📦", layout="wide")
 
-st.title("📦 Batch Triage")
+# Apply warm custom CSS
+st.markdown(f"""
+<style>
+    .stApp {{
+        background-color: {WARM_BACKGROUND};
+        font-family: 'Inter', 'Helvetica Neue', sans-serif;
+    }}
+    h1, h2, h3, h4, h5, h6 {{
+        color: {WARM_TEXT};
+        font-weight: 600;
+    }}
+    .stTitle {{
+        color: {WARM_TEXT};
+    }}
+    .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {{
+        color: {WARM_TEXT};
+    }}
+    .stSidebar {{
+        background-color: {WARM_CARD};
+        border-right: 1px solid #e3e6e8;
+    }}
+    .stSidebar .stMarkdown, .stSidebar .stText, .stSidebar .stCaptyor {{
+        color: {WARM_TEXT};
+    }}
+    .stSidebar .stInfo, .stSidebar .stError, .stSidebar .stWarning {{
+        background-color: {WARM_BACKGROUND};
+        border-left: 3px solid {WARM_PRIMARY};
+    }}
+    .stButton > button {{
+        background-color: {WARM_PRIMARY};
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        transition: background-color 0.2s;
+    }}
+    .stButton > button:hover {{
+        background-color: {WARM_SECONDARY};
+        color: white;
+    }}
+    .stSelectbox > div > div > div {{
+        border: 1px solid #e3e6e8;
+        border-radius: 4px;
+    }}
+    .stExpander {{
+        background-color: {WARM_CARD};
+        border: 1px solid #e3e6e8;
+        border-radius: 4px;
+    }}
+    .stExpander > summary {{
+        color: {WARM_TEXT};
+        font-weight: 500;
+    }}
+    .stTabs [data-baseweb="tab"] {{
+        background-color: {WARM_CARD};
+        border-radius: 4px;
+        border: 1px solid #e3e6e8;
+        padding: 0.5rem 1rem;
+        color: {WARM_MUTED};
+        font-weight: 500;
+    }}
+    .stTabs [data-baseweb="tab"][aria-selected="true"] {{
+        background-color: {WARM_PRIMARY};
+        color: white;
+    }}
+    .stMetric {{
+        background-color: {WARM_CARD};
+        border: 1px solid #e3e6e8;
+        border-radius: 4px;
+        padding: 0.8rem 1rem;
+    }}
+    .stMetric label {{
+        color: {WARM_MUTED};
+        font-size: 0.85rem;
+    }}
+    .stMetric .value {{
+        color: {WARM_TEXT};
+        font-size: 1.2rem;
+        font-weight: 600;
+    }}
+    .stAlert > div {{
+        border-radius: 4px;
+    }}
+    .stDataFrame {{
+        border: 1px solid #e3e6e8;
+        border-radius: 4px;
+    }}
+    .stDownloadButton > button {{
+        background-color: {WARM_SECONDARY};
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+    }}
+    .stFileUploader {{
+        border: 1px solid #e3e6e8;
+        border-radius: 4px;
+        background-color: {WARM_CARD};
+    }}
+</style>
+""", unsafe_allow_html=True)
 
-st.markdown(
-    "Upload a CSV file (`title, body`) to classify multiple issues at once. "
-    "Download the results as a CSV file."
-)
+st.title("📦 Batch Triage")
+st.markdown("Upload a CSV file (`title, body`) to classify multiple issues at once. Download the results as a CSV file.")
 
 st.sidebar.header("API Connection")
 api_base = st.sidebar.text_input("API Base URL", "http://localhost:8000")
@@ -34,7 +144,7 @@ if uploaded_file is not None:
             st.write("Preview of uploaded data:")
             st.dataframe(df.head(3))
             
-            if st.button("Classify All Issues"):
+            if st.button("Classify All Issues", type="primary"):
                 if len(df) > 500:
                     st.error("Maximum 500 issues per batch. Please upload a smaller file.")
                 else:
@@ -54,6 +164,8 @@ if uploaded_file is not None:
                                 if resp.status_code == 200:
                                     result = resp.json()
                                     results.append({
+                                        "title": title,
+                                        "body": body,
                                         "category": result.get("category", {}).get("label", ""),
                                         "priority": result.get("priority", {}).get("label", ""),
                                         "component": result.get("component", {}).get("label", ""),
@@ -63,6 +175,8 @@ if uploaded_file is not None:
                                     })
                                 else:
                                     results.append({
+                                        "title": title,
+                                        "body": body,
                                         "category": "Error",
                                         "priority": "",
                                         "component": "",
@@ -72,6 +186,8 @@ if uploaded_file is not None:
                                     })
                             except Exception as e:
                                 results.append({
+                                    "title": title,
+                                    "body": body,
                                     "category": "Exception",
                                     "priority": "",
                                     "component": "",

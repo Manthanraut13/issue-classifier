@@ -1,13 +1,121 @@
 import streamlit as st
 
+# Warm color palette configuration
+WARM_PRIMARY = "#e65b3f"       # Terracotta warm red
+WARM_SECONDARY = "#f4a261"     # Amber/warm orange
+WARM_BACKGROUND = "#faf8f5"    # Warm off-white/cream
+WARM_CARD = "#ffffff"          # Clean card white
+WARM_TEXT = "#2d3436"          # Dark charcoal
+WARM_MUTED = "#6c757d"         # Medium gray/muted
+WARM_GREEN = "#88b04f"         # Soft green for success
+WARM_BLUE = "#4a90e2"          # Muted blue for references
+
 st.set_page_config(page_title="About / Limitations", page_icon="ℹ️", layout="wide")
 
-st.title("ℹ️ About / Limitations")
+# Apply warm custom CSS
+st.markdown(f"""
+<style>
+    .stApp {{
+        background-color: {WARM_BACKGROUND};
+        font-family: 'Inter', 'Helvetica Neue', sans-serif;
+    }}
+    h1, h2, h3, h4, h5, h6 {{
+        color: {WARM_TEXT};
+        font-weight: 600;
+    }}
+    .stTitle {{
+        color: {WARM_TEXT};
+    }}
+    .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {{
+        color: {WARM_TEXT};
+    }}
+    .stSidebar {{
+        background-color: {WARM_CARD};
+        border-right: 1px solid #e3e6e8;
+    }}
+    .stSidebar .stMarkdown, .stSidebar .stText, .stSidebar .stCaptyor {{
+        color: {WARM_TEXT};
+    }}
+    .stSidebar .stInfo, .stSidebar .stError, .stSidebar .stWarning {{
+        background-color: {WARM_BACKGROUND};
+        border-left: 3px solid {WARM_PRIMARY};
+    }}
+    .stButton > button {{
+        background-color: {WARM_PRIMARY};
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        transition: background-color 0.2s;
+    }}
+    .stButton > button:hover {{
+        background-color: {WARM_SECONDARY};
+        color: white;
+    }}
+    .stSelectbox > div > div > div {{
+        border: 1px solid #e3e6e8;
+        border-radius: 4px;
+    }}
+    .stExpander {{
+        background-color: {WARM_CARD};
+        border: 1px solid #e3e6e8;
+        border-radius: 4px;
+    }}
+    .stExpander > summary {{
+        color: {WARM_TEXT};
+        font-weight: 500;
+    }}
+    .stTabs [data-baseweb="tab"] {{
+        background-color: {WARM_CARD};
+        border-radius: 4px;
+        border: 1px solid #e3e6e8;
+        padding: 0.5rem 1rem;
+        color: {WARM_MUTED};
+        font-weight: 500;
+    }}
+    .stTabs [data-baseweb="tab"][aria-selected="true"] {{
+        background-color: {WARM_PRIMARY};
+        color: white;
+    }}
+    .stMetric {{
+        background-color: {WARM_CARD};
+        border: 1px solid #e3e6e8;
+        border-radius: 4px;
+        padding: 0.8rem 1rem;
+    }}
+    .stMetric label {{
+        color: {WARM_MUTED};
+        font-size: 0.85rem;
+    }}
+    .stMetric .value {{
+        color: {WARM_TEXT};
+        font-size: 1.2rem;
+        font-weight: 600;
+    }}
+    .stAlert > div {{
+        border-radius: 4px;
+    }}
+    .stDataFrame {{
+        border: 1px solid #e3e6e8;
+        border-radius: 4px;
+    }}
+    .stTable th {{
+        background-color: {WARM_CARD};
+        color: {WARM_TEXT};
+        font-weight: 600;
+        padding: 0.5rem;
+    }}
+    .stTable td {{
+        background-color: {WARM_CARD};
+        color: {WARM_TEXT};
+        padding: 0.5rem;
+    }}
+</style>
+""", unsafe_allow_html=True)
 
-st.markdown(
-    "This section describes the data sources, methodology, caveats, and known "
-    "limitations of the issue classification system."
-)
+st.title("ℹ️ About / Limitations")
+st.markdown("This section describes the data sources, methodology, caveats, and known limitations of the issue classification system.")
 
 st.sidebar.header("About")
 
@@ -45,7 +153,7 @@ st.markdown("""
 | **No multilingual support** | Models trained on English text only | Non-English issues may have lower confidence |
 | **Time-dependent performance** | Model trained on historical issues; may not generalize to radically new problem types | Report per-repo scores; note in limitations |
 | **K-Means exploratory only** | Clusters are for analysis, not for production prediction | Do not use cluster assignment for automatic labeling |
-""")
+""", unsafe_allow_html=True)
 
 st.markdown("## Model Selection & Evaluation")
 st.markdown("""
@@ -53,12 +161,12 @@ st.markdown("""
 - **Features**: TF-IDF with word bi-grams (1-2 grams), min_df=3, max_df=0.9, sublinear TF
 - **Evaluation**: Time-based split (70% train, 15% val, 15% test), macro-F1 as primary metric
 - **Baselines**: Majority class, keyword rules (e.g., "crash|error|exception" → Bug)
-- **Targets** (from 01_PROJECT_OVERVIEW.md):
+- **Targets** (from project overview):
   - Category macro-F1 >= 0.75
   - Priority macro-F1 >= 0.55
   - Component top-3 accuracy >= 0.70
   - Duplicate detection recall@5 >= 0.60
-""")
+""", unsafe_allow_html=True)
 
 st.markdown("## Report & Limitations Section (for Final Report)")
 st.markdown("""
@@ -72,7 +180,7 @@ When writing the final report (~8-10 pages), include:
 7. **Per-repo generalization**: Train on A-D, test on E; note cross-repo performance
 8. **Limitations**: All items from this page, plus any discovered during demo
 9. **Future work**: Potential improvements if time/project allows
-""")
+""", unsafe_allow_html=True)
 
 st.markdown("## Feedback")
 st.markdown("""
@@ -83,7 +191,7 @@ auto-post labels, or host issues. For production use:
 - Implement active learning loop with feedback buttons
 - Host as API with Docker container
 - Add multilingual and i18n support
-""")
+""", unsafe_allow_html=True)
 
 # Sample issues button concept
 st.sidebar.button("Load Sample Issue for Demo", help="Load a sample issue to show in the Classify page")

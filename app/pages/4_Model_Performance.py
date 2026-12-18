@@ -6,19 +6,123 @@ import json
 import requests
 import numpy as np
 
+# Warm color palette configuration
+WARM_PRIMARY = "#e65b3f"       # Terracotta warm red
+WARM_SECONDARY = "#f4a261"     # Amber/warm orange
+WARM_BACKGROUND = "#faf8f5"    # Warm off-white/cream
+WARM_CARD = "#ffffff"          # Clean card white
+WARM_TEXT = "#2d3436"          # Dark charcoal
+WARM_MUTED = "#6c757d"         # Medium gray/muted
+WARM_GREEN = "#88b04f"         # Soft green for success
+WARM_BLUE = "#4a90e2"          # Muted blue for references
+
 st.set_page_config(page_title="Model Performance", page_icon="📊", layout="wide")
 
-st.title("📊 Model Performance")
+# Apply warm custom CSS
+st.markdown(f"""
+<style>
+    .stApp {{
+        background-color: {WARM_BACKGROUND};
+        font-family: 'Inter', 'Helvetica Neue', sans-serif;
+    }}
+    h1, h2, h3, h4, h5, h6 {{
+        color: {WARM_TEXT};
+        font-weight: 600;
+    }}
+    .stTitle {{
+        color: {WARM_TEXT};
+    }}
+    .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {{
+        color: {WARM_TEXT};
+    }}
+    .stSidebar {{
+        background-color: {WARM_CARD};
+        border-right: 1px solid #e3e6e8;
+    }}
+    .stSidebar .stMarkdown, .stSidebar .stText, .stSidebar .stCaptyor {{
+        color: {WARM_TEXT};
+    }}
+    .stSidebar .stInfo, .stSidebar .stError, .stSidebar .stWarning {{
+        background-color: {WARM_BACKGROUND};
+        border-left: 3px solid {WARM_PRIMARY};
+    }}
+    .stButton > button {{
+        background-color: {WARM_PRIMARY};
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        transition: background-color 0.2s;
+    }}
+    .stButton > button:hover {{
+        background-color: {WARM_SECONDARY};
+        color: white;
+    }}
+    .stSelectbox > div > div > div {{
+        border: 1px solid #e3e6e8;
+        border-radius: 4px;
+    }}
+    .stExpander {{
+        background-color: {WARM_CARD};
+        border: 1px solid #e3e6e8;
+        border-radius: 4px;
+    }}
+    .stExpander > summary {{
+        color: {WARM_TEXT};
+        font-weight: 500;
+    }}
+    .stTabs [data-baseweb="tab"] {{
+        background-color: {WARM_CARD};
+        border-radius: 4px;
+        border: 1px solid #e3e6e8;
+        padding: 0.5rem 1rem;
+        color: {WARM_MUTED};
+        font-weight: 500;
+    }}
+    .stTabs [data-baseweb="tab"][aria-selected="true"] {{
+        background-color: {WARM_PRIMARY};
+        color: white;
+    }}
+    .stMetric {{
+        background-color: {WARM_CARD};
+        border: 1px solid #e3e6e8;
+        border-radius: 4px;
+        padding: 0.8rem 1rem;
+    }}
+    .stMetric label {{
+        color: {WARM_MUTED};
+        font-size: 0.85rem;
+    }}
+    .stMetric .value {{
+        color: {WARM_TEXT};
+        font-size: 1.2rem;
+        font-weight: 600;
+    }}
+    .stAlert > div {{
+        border-radius: 4px;
+    }}
+    .stDataFrame {{
+        border: 1px solid #e3e6e8;
+        border-radius: 4px;
+    }}
+    .stPlotlyContainer {{
+        background-color: {WARM_CARD};
+        border-radius: 4px;
+        padding: 0.5rem;
+    }}
+    .stDataFrame td, .stDataFrame th {{
+        background-color: {WARM_CARD};
+    }}
+</style>
+""", unsafe_allow_html=True)
 
-st.markdown(
-    "Compare model performance across NB, Logistic Regression, and Linear SVM. "
-    "View metrics from the validation set and confusion matrices."
-)
+st.title("📊 Model Performance")
+st.markdown("Compare model performance across NB, Logistic Regression, and Linear SVM. View metrics from the validation set and confusion matrices.")
 
 st.sidebar.header("API Connection")
 api_base = st.sidebar.text_input("API Base URL", "http://localhost:8000")
 
-# Load metrics from stored file or API
 st.sidebar.header("Metrics Source")
 use_stored = st.sidebar.checkbox("Use stored metrics (reports/metrics.json)", True)
 use_api = st.sidebar.checkbox("Fetch from API", False)
@@ -47,11 +151,10 @@ if use_api:
         st.sidebar.error(f"Connection error: {e}")
         use_api = False
 
-# Display metrics
 if metrics_data is not None:
     st.subheader("Evaluation Metrics by Task")
     
-    # Layout: 3 columns for 3 tasks
+    # Layout: 3 tabs for 3 tasks
     tabs = st.tabs(["Category", "Priority", "Component"])
     
     # Category tab
@@ -79,9 +182,9 @@ if metrics_data is not None:
                     z=cm,
                     x=[f"Predicted {lbl}" for lbl in cat_metrics.get("unique_labels", ["Bug", "Enhancement", "Feature-request"])],
                     y=[f"True {lbl}" for lbl in cat_metrics.get("unique_labels", ["Bug", "Enhancement", "Feature-request"])],
-                    colorscale="Blues",
+                    colorscale=["#e0f2fe", "#0ea5e9"],  # Warm blue gradient
                 ))
-                fig.update_layout(title="Confusion Matrix - Category")
+                fig.update_layout(title="Confusion Matrix - Category", font_color=WARM_TEXT)
                 st.plotly_chart(fig, use_container_width=True)
         else:
             st.info("No category metrics available")
@@ -109,15 +212,15 @@ if metrics_data is not None:
             if per_class:
                 st.write("**Per-class metrics:**")
                 for label, data in per_class.items():
-                    st.write(f"• **{label}**: P={data.get('precision', 0):.3f}, R={data.get('recall', 0):.3f}, F1={data.get('f1', 0):.3f}")
+                    st.success(f"• **{label}**: P={data.get('precision', 0):.3f}, R={data.get('recall', 0):.3f}, F1={data.get('f1', 0):.3f}")
             
             cm = pri_metrics.get("confusion_matrix", None)
             if cm and isinstance(cm, list) and len(cm) > 0:
                 fig = go.Figure(data=go.Heatmap(
                     z=cm,
-                    colorscale="RdYlGn",
+                    colorscale=["#fef08a", "#e65b3f"],  # Warm yellow-red gradient
                 ))
-                fig.update_layout(title="Confusion Matrix - Priority")
+                fig.update_layout(title="Confusion Matrix - Priority", font_color=WARM_TEXT)
                 st.plotly_chart(fig, use_container_width=True)
         else:
             st.info("No priority metrics available")
@@ -144,15 +247,15 @@ if metrics_data is not None:
             if per_class:
                 st.write("**Per-class metrics:**")
                 for label, data in per_class.items():
-                    st.write(f"• **{label}**: P={data.get('precision', 0):.3f}, R={data.get('recall', 0):.3f}, F1={data.get('f1', 0):.3f}")
+                    st.success(f"• **{label}**: P={data.get('precision', 0):.3f}, R={data.get('recall', 0):.3f}, F1={data.get('f1', 0):.3f}")
             
             cm = comp_metrics.get("confusion_matrix", None)
             if cm and isinstance(cm, list) and len(cm) > 0:
                 fig = go.Figure(data=go.Heatmap(
                     z=cm,
-                    colorscale="RdYlBu",
+                    colorscale=["#e6f0ff", "#0891b2"],  # Warm blue gradient
                 ))
-                fig.update_layout(title="Confusion Matrix - Component")
+                fig.update_layout(title="Confusion Matrix - Component", font_color=WARM_TEXT)
                 st.plotly_chart(fig, use_container_width=True)
         else:
             st.info("No component metrics available")
@@ -163,9 +266,15 @@ if metrics_data is not None:
     if dup_metrics:
         st.write("**Duplicate Detection Metrics:**")
         for key, val in dup_metrics.items():
-            st.write(f"• **{key}**: {val}")
+            st.success(f"• **{key}**: {val}")
     else:
         st.info("No duplicate detection metrics available")
+    
+    # Next steps
+    st.markdown("#### Next Steps")
+    st.info("1. Train models with `make train` (Phase 4)")
+    st.info("2. Evaluate on validation set, metrics saved to `reports/metrics.json`")
+    st.info("3. Return to this page to view results")
 else:
     st.info("No metrics available. Either train models (Phase 4) and export metrics, "
             "or ensure reports/metrics.json exists.")
