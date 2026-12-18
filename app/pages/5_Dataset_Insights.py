@@ -3,48 +3,49 @@ import pandas as pd
 import plotly.express as px
 import numpy as np
 
-# Warm color palette configuration
-WARM_PRIMARY = "#e65b3f"       # Terracotta warm red
-WARM_SECONDARY = "#f4a261"     # Amber/warm orange
-WARM_BACKGROUND = "#faf8f5"    # Warm off-white/cream
-WARM_CARD = "#ffffff"          # Clean card white
-WARM_TEXT = "#2d3436"          # Dark charcoal
-WARM_MUTED = "#6c757d"         # Medium gray/muted
+# Dark color palette configuration
+DARK_PRIMARY = "#ff6b6b"       # Strong coral/red accent
+DARK_SECONDARY = "#ff8c42"     # Warm orange accent
+DARK_BACKGROUND = "#1e1e1e"    # True black dark
+DARK_CARD = "#252526"          # Slightly lighter dark for cards
+DARK_TEXT = "#e0e0e0"          # Off-white text
+DARK_MUTED = "#a0a0a0"         # Medium gray/muted
 WARM_GREEN = "#88b04f"         # Soft green for success
-WARM_BLUE = "#4a90e2"          # Muted blue for references
+DARK_BLUE = "#4a90e2"          # Muted blue for references
 
 st.set_page_config(page_title="Dataset Insights", page_icon="📊", layout="wide")
 
-# Apply warm custom CSS
+# Apply dark custom CSS
 st.markdown(f"""
 <style>
     .stApp {{
-        background-color: {WARM_BACKGROUND};
+        background-color: {DARK_BACKGROUND};
+        color: {DARK_TEXT};
         font-family: 'Inter', 'Helvetica Neue', sans-serif;
     }}
     h1, h2, h3, h4, h5, h6 {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
         font-weight: 600;
     }}
     .stTitle {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
     }}
     .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
     }}
     .stSidebar {{
-        background-color: {WARM_CARD};
-        border-right: 1px solid #e3e6e8;
+        background-color: {DARK_CARD};
+        border-right: 1px solid #404040;
     }}
     .stSidebar .stMarkdown, .stSidebar .stText, .stSidebar .stCaptyor {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
     }}
     .stSidebar .stInfo, .stSidebar .stError, .stSidebar .stWarning {{
-        background-color: {WARM_BACKGROUND};
-        border-left: 3px solid {WARM_PRIMARY};
+        background-color: {DARK_BACKGROUND};
+        border-left: 3px solid {DARK_PRIMARY};
     }}
     .stButton > button {{
-        background-color: {WARM_PRIMARY};
+        background-color: {DARK_PRIMARY};
         color: white;
         border: none;
         border-radius: 4px;
@@ -53,46 +54,48 @@ st.markdown(f"""
         transition: background-color 0.2s;
     }}
     .stButton > button:hover {{
-        background-color: {WARM_SECONDARY};
+        background-color: {DARK_SECONDARY};
         color: white;
     }}
     .stSelectbox > div > div > div {{
-        border: 1px solid #e3e6e8;
+        border: 1px solid #404040;
         border-radius: 4px;
+        background-color: {DARK_CARD};
+        color: {DARK_TEXT};
     }}
     .stExpander {{
-        background-color: {WARM_CARD};
-        border: 1px solid #e3e6e8;
+        background-color: {DARK_CARD};
+        border: 1px solid #404040;
         border-radius: 4px;
     }}
     .stExpander > summary {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
         font-weight: 500;
     }}
     .stTabs [data-baseweb="tab"] {{
-        background-color: {WARM_CARD};
+        background-color: {DARK_CARD};
         border-radius: 4px;
-        border: 1px solid #e3e6e8;
+        border: 1px solid #404040;
         padding: 0.5rem 1rem;
-        color: {WARM_MUTED};
+        color: {DARK_MUTED};
         font-weight: 500;
     }}
     .stTabs [data-baseweb="tab"][aria-selected="true"] {{
-        background-color: {WARM_PRIMARY};
+        background-color: {DARK_PRIMARY};
         color: white;
     }}
     .stMetric {{
-        background-color: {WARM_CARD};
-        border: 1px solid #e3e6e8;
+        background-color: {DARK_CARD};
+        border: 1px solid #404040;
         border-radius: 4px;
         padding: 0.8rem 1rem;
     }}
     .stMetric label {{
-        color: {WARM_MUTED};
+        color: {DARK_MUTED};
         font-size: 0.85rem;
     }}
     .stMetric .value {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
         font-size: 1.2rem;
         font-weight: 600;
     }}
@@ -100,11 +103,11 @@ st.markdown(f"""
         border-radius: 4px;
     }}
     .stDataFrame {{
-        border: 1px solid #e3e6e8;
+        border: 1px solid #404040;
         border-radius: 4px;
     }}
     .stPlotlyContainer {{
-        background-color: {WARM_CARD};
+        background-color: {DARK_CARD};
         border-radius: 4px;
         padding: 0.5rem;
     }}
@@ -159,7 +162,7 @@ if df is not None:
     if 'category' in df.columns:
         st.write("**Category Distribution:**")
         fig = px.pie(df, names='category', title="Category Distribution",
-                     hole=0.4, color_discrete_sequence=["#e65b3f", "#f4a261", "#ff6b6b", "#ff8c42", "#f6e05e"])
+                     hole=0.4, color_discrete_sequence=["#ff6b6b", "#ff8c42", "#ff6b6b", "#ff8c42", "#ff6b6b"])
         st.plotly_chart(fig, use_container_width=True)
     
     if 'priority' in df.columns:
@@ -167,7 +170,7 @@ if df is not None:
         fig = px.bar(df['priority'].value_counts(), 
                      labels={'value': 'Count', 'index': 'Priority'},
                      title="Priority Distribution",
-                     color_discrete_sequence=["#e65b3f", "#f4a261", "#ff6b6b"])
+                     color_discrete_sequence=["#ff6b6b", "#ff8c42", "#ff6b6b"])
         st.plotly_chart(fig, use_container_width=True)
     
     if 'component' in df.columns:
@@ -176,13 +179,13 @@ if df is not None:
         fig = px.bar(x=top_components.index, y=top_components.values,
                      labels={'x': 'Component', 'y': 'Count'},
                      title="Top 15 Components",
-                     color_discrete_sequence=["#e65b3f", "#f4a261", "#ff6b6b", "#ff8c42", "#f6e05e"] * 15)
+                     color_discrete_sequence=["#ff6b6b"] * 15)
         st.plotly_chart(fig, use_container_width=True)
     
     if 'team' in df.columns:
         st.write("**Team Distribution:**")
         fig = px.pie(df, names='team', title="Team Distribution",
-                     hole=0.3, color_discrete_sequence=["#e65b3f", "#f4a261", "#ff6b6b", "#ff8c42", "#f6e05e"])
+                     hole=0.3, color_discrete_sequence=["#ff6b6b", "#ff8c42", "#ff6b6b", "#ff8c42", "#ff6b6b"])
         st.plotly_chart(fig, use_container_width=True)
     
     # Repo breakdown
@@ -195,7 +198,7 @@ if df is not None:
         
         fig = px.pie(values=repo_counts.values, names=repo_counts.index,
                      title="Issue Distribution by Repo",
-                     color_discrete_sequence=["#e65b3f", "#f4a261", "#ff6b6b", "#ff8c42", "#f6e05e"])
+                     color_discrete_sequence=["#ff6b6b", "#ff8c42", "#ff6b6b", "#ff8c42", "#ff6b6b"])
         st.plotly_chart(fig, use_container_width=True)
     
     # Issues over time
@@ -209,7 +212,7 @@ if df is not None:
         fig = px.line(daily_counts, x='date', y='count',
                       title="Issues Over Time",
                       labels={'date': 'Date', 'count': 'Issues per Day'},
-                      line_color="#e65b3f")
+                      line_color="#ff6b6b")
         st.plotly_chart(fig, use_container_width=True)
     
     # Sample issues browser

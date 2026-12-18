@@ -4,48 +4,49 @@ import numpy as np
 import plotly.express as plotly
 import requests
 
-# Warm color palette configuration
-WARM_PRIMARY = "#e65b3f"       # Terracotta warm red
-WARM_SECONDARY = "#f4a261"     # Amber/warm orange
-WARM_BACKGROUND = "#faf8f5"    # Warm off-white/cream
-WARM_CARD = "#ffffff"          # Clean card white
-WARM_TEXT = "#2d3436"          # Dark charcoal
-WARM_MUTED = "#6c757d"         # Medium gray/muted
-WARM_GREEN = "#88b04f"         # Soft green for success
-WARM_BLUE = "#4a90e2"          # Muted blue for references
+# Dark color palette configuration
+DARK_PRIMARY = "#ff6b6b"       # Strong coral/red accent
+DARK_SECONDARY = "#ff8c42"     # Warm orange accent
+DARK_BACKGROUND = "#1e1e1e"    # True black dark
+DARK_CARD = "#252526"          # Slightly lighter dark for cards
+DARK_TEXT = "#e0e0e0"          # Off-white text
+DARK_MUTED = "#a0a0a0"         # Muted gray
+DARK_SUCCESS = "#9ece6a"       # Green for success
+DARK_INFO = "#519f50"          # Teal/blue for references
 
 st.set_page_config(page_title="Issue Explorer", page_icon="🔍", layout="wide")
 
-# Apply warm custom CSS
+# Apply dark custom CSS
 st.markdown(f"""
 <style>
     .stApp {{
-        background-color: {WARM_BACKGROUND};
+        background-color: {DARK_BACKGROUND};
+        color: {DARK_TEXT};
         font-family: 'Inter', 'Helvetica Neue', sans-serif;
     }}
     h1, h2, h3, h4, h5, h6 {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
         font-weight: 600;
     }}
     .stTitle {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
     }}
     .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
     }}
     .stSidebar {{
-        background-color: {WARM_CARD};
-        border-right: 1px solid #e3e6e8;
+        background-color: {DARK_CARD};
+        border-right: 1px solid #404040;
     }}
     .stSidebar .stMarkdown, .stSidebar .stText, .stSidebar .stCaptyor {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
     }}
     .stSidebar .stInfo, .stSidebar .stError, .stSidebar .stWarning {{
-        background-color: {WARM_BACKGROUND};
-        border-left: 3px solid {WARM_PRIMARY};
+        background-color: {DARK_BACKGROUND};
+        border-left: 3px solid {DARK_PRIMARY};
     }}
     .stButton > button {{
-        background-color: {WARM_PRIMARY};
+        background-color: {DARK_PRIMARY};
         color: white;
         border: none;
         border-radius: 4px;
@@ -54,46 +55,48 @@ st.markdown(f"""
         transition: background-color 0.2s;
     }}
     .stButton > button:hover {{
-        background-color: {WARM_SECONDARY};
+        background-color: {DARK_SECONDARY};
         color: white;
     }}
     .stSelectbox > div > div > div {{
-        border: 1px solid #e3e6e8;
+        border: 1px solid #404040;
         border-radius: 4px;
+        background-color: {DARK_CARD};
+        color: {DARK_TEXT};
     }}
     .stExpander {{
-        background-color: {WARM_CARD};
-        border: 1px solid #e3e6e8;
+        background-color: {DARK_CARD};
+        border: 1px solid #404040;
         border-radius: 4px;
     }}
     .stExpander > summary {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
         font-weight: 500;
     }}
     .stTabs [data-baseweb="tab"] {{
-        background-color: {WARM_CARD};
+        background-color: {DARK_CARD};
         border-radius: 4px;
-        border: 1px solid #e3e6e8;
+        border: 1px solid #404040;
         padding: 0.5rem 1rem;
-        color: {WARM_MUTED};
+        color: {DARK_MUTED};
         font-weight: 500;
     }}
     .stTabs [data-baseweb="tab"][aria-selected="true"] {{
-        background-color: {WARM_PRIMARY};
+        background-color: {DARK_PRIMARY};
         color: white;
     }}
     .stMetric {{
-        background-color: {WARM_CARD};
-        border: 1px solid #e3e6e8;
+        background-color: {DARK_CARD};
+        border: 1px solid #404040;
         border-radius: 4px;
         padding: 0.8rem 1rem;
     }}
     .stMetric label {{
-        color: {WARM_MUTED};
+        color: {DARK_MUTED};
         font-size: 0.85rem;
     }}
     .stMetric .value {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
         font-size: 1.2rem;
         font-weight: 600;
     }}
@@ -101,11 +104,11 @@ st.markdown(f"""
         border-radius: 4px;
     }}
     .stDataFrame {{
-        border: 1px solid #e3e6e8;
+        border: 1px solid #404040;
         border-radius: 4px;
     }}
     .stPlotlyContainer {{
-        background-color: {WARM_CARD};
+        background-color: {DARK_CARD};
         border-radius: 4px;
         padding: 0.5rem;
     }}
@@ -158,7 +161,7 @@ if terms_by_cluster:
         terms = terms_by_cluster[cluster_id]
         with st.expander(f"Cluster {cluster_id} - Top {len(terms)} terms"):
             for term, weight in terms[:10]:
-                st.write(f"• **{term}**: {weight:.3f}")
+                st.success(f"• **{term}**: {weight:.3f}")
 else:
     st.info("No term data available. Ensure models have been trained and the cluster index is built.")
 
@@ -181,11 +184,11 @@ if spatial_data:
                 hover_data=["issue_title"] if "issue_title" in df_data.columns else None,
                 width=800, height=600
             )
-            fig.update_traces(marker=dict(size=6, line=dict(width=0, color=WARM_MUTED)))
+            fig.update_traces(marker=dict(size=6, line=dict(width=0, color=DARK_MUTED)))
             fig.update_layout(
-                plot_bgcolor=WARM_CARD, 
-                paper_bgcolor=WARM_BACKGROUND,
-                font_color=WARM_TEXT
+                plot_bgcolor=DARK_CARD, 
+                paper_bgcolor=DARK_BACKGROUND,
+                font_color=DARK_TEXT
             )
             st.plotly_chart(fig, use_container_width=True)
             
@@ -206,7 +209,7 @@ else:
 st.write("Cluster metadata:")
 for key, val in cluster_data.items():
     if key not in ["top_terms", "spatial_data"]:
-        st.info(f"**{key}**: {val}")
+        st.success(f"**{key}**: {val}")
 
 # Sample issues per cluster
 st.markdown("#### Sample Issues per Cluster")
@@ -224,7 +227,7 @@ if samples_by_cluster:
         issue_title = sample.get("title", "No title")[:80]
         issue_number = sample.get("number", "N/A")
         similarity = sample.get("similarity", 0)
-        st.write(f"{i+1}. **#{issue_number}** — {issue_title}"
+        st.success(f"{i+1}. **#{issue_number}** — {issue_title}"
                  f" (similarity: {similarity:.2f})")
 else:
     st.info("No sample issues available. Cluster data may need to be rebuilt.")

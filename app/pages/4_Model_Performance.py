@@ -6,48 +6,49 @@ import json
 import requests
 import numpy as np
 
-# Warm color palette configuration
-WARM_PRIMARY = "#e65b3f"       # Terracotta warm red
-WARM_SECONDARY = "#f4a261"     # Amber/warm orange
-WARM_BACKGROUND = "#faf8f5"    # Warm off-white/cream
-WARM_CARD = "#ffffff"          # Clean card white
-WARM_TEXT = "#2d3436"          # Dark charcoal
-WARM_MUTED = "#6c757d"         # Medium gray/muted
-WARM_GREEN = "#88b04f"         # Soft green for success
-WARM_BLUE = "#4a90e2"          # Muted blue for references
+# Dark color palette configuration
+DARK_PRIMARY = "#ff6b6b"       # Strong coral/red accent
+DARK_SECONDARY = "#ff8c42"     # Warm orange accent
+DARK_BACKGROUND = "#1e1e1e"    # True black dark
+DARK_CARD = "#252526"          # Slightly lighter dark for cards
+DARK_TEXT = "#e0e0e0"          # Off-white text
+DARK_MUTED = "#a0a0a0"         # Medium gray/muted
+DARK_SUCCESS = "#9ece6a"       # Soft green for success
+DARK_INFO = "#519f50"          # Teal/blue for references
 
 st.set_page_config(page_title="Model Performance", page_icon="📊", layout="wide")
 
-# Apply warm custom CSS
+# Apply dark custom CSS
 st.markdown(f"""
 <style>
     .stApp {{
-        background-color: {WARM_BACKGROUND};
+        background-color: {DARK_BACKGROUND};
+        color: {DARK_TEXT};
         font-family: 'Inter', 'Helvetica Neue', sans-serif;
     }}
     h1, h2, h3, h4, h5, h6 {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
         font-weight: 600;
     }}
     .stTitle {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
     }}
     .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
     }}
     .stSidebar {{
-        background-color: {WARM_CARD};
-        border-right: 1px solid #e3e6e8;
+        background-color: {DARK_CARD};
+        border-right: 1px solid #404040;
     }}
     .stSidebar .stMarkdown, .stSidebar .stText, .stSidebar .stCaptyor {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
     }}
     .stSidebar .stInfo, .stSidebar .stError, .stSidebar .stWarning {{
-        background-color: {WARM_BACKGROUND};
-        border-left: 3px solid {WARM_PRIMARY};
+        background-color: {DARK_BACKGROUND};
+        border-left: 3px solid {DARK_PRIMARY};
     }}
     .stButton > button {{
-        background-color: {WARM_PRIMARY};
+        background-color: {DARK_PRIMARY};
         color: white;
         border: none;
         border-radius: 4px;
@@ -56,46 +57,48 @@ st.markdown(f"""
         transition: background-color 0.2s;
     }}
     .stButton > button:hover {{
-        background-color: {WARM_SECONDARY};
+        background-color: {DARK_SECONDARY};
         color: white;
     }}
     .stSelectbox > div > div > div {{
-        border: 1px solid #e3e6e8;
+        border: 1px solid #404040;
         border-radius: 4px;
+        background-color: {DARK_CARD};
+        color: {DARK_TEXT};
     }}
     .stExpander {{
-        background-color: {WARM_CARD};
-        border: 1px solid #e3e6e8;
+        background-color: {DARK_CARD};
+        border: 1px solid #404040;
         border-radius: 4px;
     }}
     .stExpander > summary {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
         font-weight: 500;
     }}
     .stTabs [data-baseweb="tab"] {{
-        background-color: {WARM_CARD};
+        background-color: {DARK_CARD};
         border-radius: 4px;
-        border: 1px solid #e3e6e8;
+        border: 1px solid #404040;
         padding: 0.5rem 1rem;
-        color: {WARM_MUTED};
+        color: {DARK_MUTED};
         font-weight: 500;
     }}
     .stTabs [data-baseweb="tab"][aria-selected="true"] {{
-        background-color: {WARM_PRIMARY};
+        background-color: {DARK_PRIMARY};
         color: white;
     }}
     .stMetric {{
-        background-color: {WARM_CARD};
-        border: 1px solid #e3e6e8;
+        background-color: {DARK_CARD};
+        border: 1px solid #404040;
         border-radius: 4px;
         padding: 0.8rem 1rem;
     }}
     .stMetric label {{
-        color: {WARM_MUTED};
+        color: {DARK_MUTED};
         font-size: 0.85rem;
     }}
     .stMetric .value {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
         font-size: 1.2rem;
         font-weight: 600;
     }}
@@ -103,16 +106,17 @@ st.markdown(f"""
         border-radius: 4px;
     }}
     .stDataFrame {{
-        border: 1px solid #e3e6e8;
+        border: 1px solid #404040;
         border-radius: 4px;
     }}
     .stPlotlyContainer {{
-        background-color: {WARM_CARD};
+        background-color: {DARK_CARD};
         border-radius: 4px;
         padding: 0.5rem;
     }}
     .stDataFrame td, .stDataFrame th {{
-        background-color: {WARM_CARD};
+        background-color: {DARK_CARD};
+        color: {DARK_TEXT};
     }}
 </style>
 """, unsafe_allow_html=True)
@@ -182,9 +186,9 @@ if metrics_data is not None:
                     z=cm,
                     x=[f"Predicted {lbl}" for lbl in cat_metrics.get("unique_labels", ["Bug", "Enhancement", "Feature-request"])],
                     y=[f"True {lbl}" for lbl in cat_metrics.get("unique_labels", ["Bug", "Enhancement", "Feature-request"])],
-                    colorscale=["#e0f2fe", "#0ea5e9"],  # Warm blue gradient
+                    colorscale=["#e0f2fe", "#0ea5e9"],  # Dark blue gradient
                 ))
-                fig.update_layout(title="Confusion Matrix - Category", font_color=WARM_TEXT)
+                fig.update_layout(title="Confusion Matrix - Category", font_color=DARK_TEXT)
                 st.plotly_chart(fig, use_container_width=True)
         else:
             st.info("No category metrics available")
@@ -218,9 +222,9 @@ if metrics_data is not None:
             if cm and isinstance(cm, list) and len(cm) > 0:
                 fig = go.Figure(data=go.Heatmap(
                     z=cm,
-                    colorscale=["#fef08a", "#e65b3f"],  # Warm yellow-red gradient
+                    colorscale=["#fef08a", "#ff6b6b"],  # Dark yellow-red gradient
                 ))
-                fig.update_layout(title="Confusion Matrix - Priority", font_color=WARM_TEXT)
+                fig.update_layout(title="Confusion Matrix - Priority", font_color=DARK_TEXT)
                 st.plotly_chart(fig, use_container_width=True)
         else:
             st.info("No priority metrics available")
@@ -253,9 +257,9 @@ if metrics_data is not None:
             if cm and isinstance(cm, list) and len(cm) > 0:
                 fig = go.Figure(data=go.Heatmap(
                     z=cm,
-                    colorscale=["#e6f0ff", "#0891b2"],  # Warm blue gradient
+                    colorscale=["#e6f0ff", "#0891b2"],  # Dark blue gradient
                 ))
-                fig.update_layout(title="Confusion Matrix - Component", font_color=WARM_TEXT)
+                fig.update_layout(title="Confusion Matrix - Component", font_color=DARK_TEXT)
                 st.plotly_chart(fig, use_container_width=True)
         else:
             st.info("No component metrics available")

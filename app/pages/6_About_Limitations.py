@@ -1,47 +1,48 @@
 import streamlit as st
 
-# Warm color palette configuration
-WARM_PRIMARY = "#e65b3f"       # Terracotta warm red
-WARM_SECONDARY = "#f4a261"     # Amber/warm orange
-WARM_BACKGROUND = "#faf8f5"    # Warm off-white/cream
-WARM_CARD = "#ffffff"          # Clean card white
-WARM_TEXT = "#2d3436"          # Dark charcoal
-WARM_MUTED = "#6c757d"         # Medium gray/muted
+# Dark color palette configuration
+DARK_PRIMARY = "#ff6b6b"       # Strong coral/red accent
+DARK_SECONDARY = "#ff8c42"     # Warm orange accent
+DARK_BACKGROUND = "#1e1e1e"    # True black dark
+DARK_CARD = "#252526"          # Slightly lighter dark for cards
+DARK_TEXT = "#e0e0e0"          # Off-white text
+DARK_MUTED = "#a0a0a0"         # Medium gray/muted
 WARM_GREEN = "#88b04f"         # Soft green for success
-WARM_BLUE = "#4a90e2"          # Muted blue for references
+DARK_BLUE = "#4a90e2"          # Muted blue for references
 
 st.set_page_config(page_title="About / Limitations", page_icon="ℹ️", layout="wide")
 
-# Apply warm custom CSS
+# Apply dark custom CSS
 st.markdown(f"""
 <style>
     .stApp {{
-        background-color: {WARM_BACKGROUND};
+        background-color: {DARK_BACKGROUND};
+        color: {DARK_TEXT};
         font-family: 'Inter', 'Helvetica Neue', sans-serif;
     }}
     h1, h2, h3, h4, h5, h6 {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
         font-weight: 600;
     }}
     .stTitle {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
     }}
     .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
     }}
     .stSidebar {{
-        background-color: {WARM_CARD};
-        border-right: 1px solid #e3e6e8;
+        background-color: {DARK_CARD};
+        border-right: 1px solid #404040;
     }}
     .stSidebar .stMarkdown, .stSidebar .stText, .stSidebar .stCaptyor {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
     }}
     .stSidebar .stInfo, .stSidebar .stError, .stSidebar .stWarning {{
-        background-color: {WARM_BACKGROUND};
-        border-left: 3px solid {WARM_PRIMARY};
+        background-color: {DARK_BACKGROUND};
+        border-left: 3px solid {DARK_PRIMARY};
     }}
     .stButton > button {{
-        background-color: {WARM_PRIMARY};
+        background-color: {DARK_PRIMARY};
         color: white;
         border: none;
         border-radius: 4px;
@@ -50,65 +51,63 @@ st.markdown(f"""
         transition: background-color 0.2s;
     }}
     .stButton > button:hover {{
-        background-color: {WARM_SECONDARY};
+        background-color: {DARK_SECONDARY};
         color: white;
     }}
     .stSelectbox > div > div > div {{
-        border: 1px solid #e3e6e8;
+        border: 1px solid #404040;
         border-radius: 4px;
+        background-color: {DARK_CARD};
+        color: {DARK_TEXT};
     }}
     .stExpander {{
-        background-color: {WARM_CARD};
-        border: 1px solid #e3e6e8;
+        background-color: {DARK_CARD};
+        border: 1px solid #404040;
         border-radius: 4px;
     }}
     .stExpander > summary {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
         font-weight: 500;
     }}
     .stTabs [data-baseweb="tab"] {{
-        background-color: {WARM_CARD};
+        background-color: {DARK_CARD};
         border-radius: 4px;
-        border: 1px solid #e3e6e8;
+        border: 1px solid #404040;
         padding: 0.5rem 1rem;
-        color: {WARM_MUTED};
+        color: {DARK_MUTED};
         font-weight: 500;
     }}
     .stTabs [data-baseweb="tab"][aria-selected="true"] {{
-        background-color: {WARM_PRIMARY};
+        background-color: {DARK_PRIMARY};
         color: white;
     }}
     .stMetric {{
-        background-color: {WARM_CARD};
-        border: 1px solid #e3e6e8;
+        background-color: {DARK_CARD};
+        border: 1px solid #404040;
         border-radius: 4px;
         padding: 0.8rem 1rem;
     }}
     .stMetric label {{
-        color: {WARM_MUTED};
+        color: {DARK_MUTED};
         font-size: 0.85rem;
     }}
     .stMetric .value {{
-        color: {WARM_TEXT};
+        color: {DARK_TEXT};
         font-size: 1.2rem;
         font-weight: 600;
     }}
     .stAlert > div {{
         border-radius: 4px;
     }}
-    .stDataFrame {{
-        border: 1px solid #e3e6e8;
-        border-radius: 4px;
-    }}
     .stTable th {{
-        background-color: {WARM_CARD};
-        color: {WARM_TEXT};
+        background-color: {DARK_CARD};
+        color: {DARK_TEXT};
         font-weight: 600;
         padding: 0.5rem;
     }}
     .stTable td {{
-        background-color: {WARM_CARD};
-        color: {WARM_TEXT};
+        background-color: {DARK_CARD};
+        color: {DARK_TEXT};
         padding: 0.5rem;
     }}
 </style>
@@ -128,9 +127,9 @@ st.markdown("""
 - **Category labels**: GitHub `type: bug`, `type: enhancement`, `type: feature-request` (rust only)
 - **Team labels**: `T-*` prefixes for rust, `sig/*` and `area/*` for kubernetes
 - **Collection method**: Read-only API access, no write-back to repositories
-""")
+""", unsafe_allow_html=True)
 
-st.markdown("## How Predictions Work")
+st.markdown("## How Predictions Work", unsafe_allow_html=True)
 st.markdown("""
 - **Category**: Trained using Multinomial Naive Bayes, Logistic Regression, and Linear SVM on TF-IDF features
 - **Priority**: Same three models, with `class_weight='balanced'` for imbalanced data
@@ -139,9 +138,9 @@ st.markdown("""
 - **Duplicate detection**: Cosine similarity over TF-IDF vectors of known issues
 
 All models use a **shared TF-IDF vectorizer** fitted on the training set only (time-based split: 70% train, 15% val, 15% test).
-""")
+""", unsafe_allow_html=True)
 
-st.markdown("## Caveats & Known Limitations")
+st.markdown("## Caveats & Known Limitations", unsafe_allow_html=True)
 st.markdown("""
 | Limitation | Description | Impact |
 |---|---|---|
@@ -155,7 +154,7 @@ st.markdown("""
 | **K-Means exploratory only** | Clusters are for analysis, not for production prediction | Do not use cluster assignment for automatic labeling |
 """, unsafe_allow_html=True)
 
-st.markdown("## Model Selection & Evaluation")
+st.markdown("## Model Selection & Evaluation", unsafe_allow_html=True)
 st.markdown("""
 - **Algorithms**: Classical ML only — Multinomial NB, Logistic Regression, Linear SVM (no transformers/LLMs)
 - **Features**: TF-IDF with word bi-grams (1-2 grams), min_df=3, max_df=0.9, sublinear TF
@@ -168,7 +167,7 @@ st.markdown("""
   - Duplicate detection recall@5 >= 0.60
 """, unsafe_allow_html=True)
 
-st.markdown("## Report & Limitations Section (for Final Report)")
+st.markdown("## Report & Limitations Section (for Final Report)", unsafe_allow_html=True)
 st.markdown("""
 When writing the final report (~8-10 pages), include:
 1. **Data collection**: Repos, time range, label statistics, number of issues
@@ -182,7 +181,7 @@ When writing the final report (~8-10 pages), include:
 9. **Future work**: Potential improvements if time/project allows
 """, unsafe_allow_html=True)
 
-st.markdown("## Feedback")
+st.markdown("## Feedback", unsafe_allow_html=True)
 st.markdown("""
 This project is a demo/local classification system. It does not write back to GitHub,
 auto-post labels, or host issues. For production use:
@@ -193,5 +192,4 @@ auto-post labels, or host issues. For production use:
 - Add multilingual and i18n support
 """, unsafe_allow_html=True)
 
-# Sample issues button concept
 st.sidebar.button("Load Sample Issue for Demo", help="Load a sample issue to show in the Classify page")
